@@ -97,6 +97,20 @@
     </div>
   </section>
 
+  <!-- SIDE FLOATING MENU (Mobile specific placement) -->
+  <div class="side-nav">
+    <button class="side-btn" onclick="document.getElementById('menu-area').scrollIntoView({behavior:'smooth'})"
+      id="side-menu-btn">
+      <span class="side-btn-text" data-i18n="side_menu">MENU</span>
+    </button>
+    <button class="side-btn" onclick="openWifiModal()">
+      <span class="side-btn-text" data-i18n="side_wifi">CODE WIFI</span>
+    </button>
+    <button class="side-btn" onclick="openSocialModal()">
+      <span class="side-btn-text">SOCIAL</span>
+    </button>
+  </div>
+
   <!-- PROMO OF THE DAY -->
   <section class="promo-section" id="promo-section" style="display:none">
     <div class="promo-inner">
@@ -119,8 +133,10 @@
   <div id="menu-area"></div>
   <nav class="cat-nav" id="catNav">
     <div class="cat-nav-inner">
-      <button class="icon-btn" onclick="toggleSearch()">🔍</button>
-      <button class="icon-btn" onclick="toggleDropdown()">☰</button>
+      <div class="icon-btn-row">
+        <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+        <button class="icon-btn" onclick="toggleDropdown()">☰</button>
+      </div>
       <div class="cat-scroll" id="catScroll"></div>
     </div>
     <div class="search-bar" id="searchBar">
@@ -363,25 +379,13 @@
     <div class="footer-inner">
       <div class="footer-brand">🍔 <strong>Foody</strong></div>
       <p>Avenue Mohammed VI, Tanger 90000, Maroc</p>
+      <div class="footer-social" id="footerSocial"></div>
       <p class="footer-copy">© 2026 Foody — Tous droits réservés.</p>
       <div style="margin-top:20px; font-size: 0.7rem; opacity: 0.5;">
         <a href="admin.html" style="color:#fff; text-decoration:none;">Admin Panel</a>
       </div>
     </div>
   </footer>
-
-  <!-- SIDE FLOATING MENU -->
-  <div class="side-nav">
-    <button class="side-btn" onclick="document.getElementById('menu-area').scrollIntoView({behavior:'smooth'})">
-      <span class="side-btn-text" data-i18n="side_menu">MENU</span>
-    </button>
-    <button class="side-btn" onclick="openWifiModal()">
-      <span class="side-btn-text" data-i18n="side_wifi">CODE WIFI</span>
-    </button>
-    <a href="https://instagram.com/foody" target="_blank" class="side-btn">
-      <span class="side-btn-text" data-i18n="side_insta">INSTAGRAM</span>
-    </a>
-  </div>
 
   <!-- WIFI MODAL -->
   <div class="wifi-overlay" id="wifiOverlay" onclick="closeWifiModal()"></div>
@@ -391,15 +395,26 @@
       <div class="wifi-modal-icon">📶</div>
       <h2 data-i18n="wifi_title">WiFi Gratuit</h2>
       <div class="wifi-modal-box">
-        <p><strong>SSID:</strong> Foody_Guest</p>
-        <p><strong>Password:</strong> <code id="wifiPass">foody2026</code> <button class="copy-wifi-btn"
+        <p id="wifiSSIDDisplay"><strong>SSID:</strong> <span>Chargement...</span></p>
+        <p><strong>Password:</strong> <code id="wifiPass">...</code> <button class="copy-wifi-btn"
             onclick="copyWifi()">📋</button></p>
       </div>
       <div class="qr-container">
-        <img id="wifiQR"
-          src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=WIFI:S:Foody_Guest;T:WPA;P:foody2026;;"
-          alt="WiFi QR Code" />
+        <img id="wifiQR" src="" alt="WiFi QR Code" />
         <p class="qr-hint" data-i18n="wifi_scan">Scannez pour vous connecter</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL MODAL -->
+  <div class="social-overlay" id="socialOverlay" onclick="closeSocialModal()"></div>
+  <div class="social-modal-card" id="socialModal">
+    <button class="social-modal-close" onclick="closeSocialModal()">✕</button>
+    <div class="social-modal-content">
+      <div class="social-modal-icon">📱</div>
+      <h2 data-i18n="social_title">Suivez-nous</h2>
+      <div class="social-modal-list" id="modalSocialList">
+        <!-- Social links will be injected here -->
       </div>
     </div>
   </div>
